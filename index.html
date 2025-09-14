@@ -1,276 +1,381 @@
+
 <!doctype html>
 <html lang="vi">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>SmartCharge — Sạc nhanh, Sạc chất</title>
+  <title>PowerHub — Sạc thông minh</title>
+  <meta name="description" content="PowerHub - Sạc thông minh: kiểm tra pin, gợi ý sạc, công cụ chọn sạc, sản phẩm AI & dân dụng, hướng dẫn, feedback và liên hệ." />
   <style>
-    /* =====================
-       Theme & Reset
-       ===================== */
-    :root{--accent:#0ea5e9;--bg:#071827;--card:#0b1220;--muted:#9aa6b2;--glass:rgba(255,255,255,0.03)}
+    :root{
+      --bg:#071827; --card:#0b1220; --accent:#0ea5e9; --accent-2:#06b6d4; --muted:#9aa6b2; --glass:rgba(255,255,255,0.03);
+      --accent-3:#ffb86b; --success:#10b981; --danger:#ef4444; --max-width:1200px;
+      --radius:14px;
+    }
     *{box-sizing:border-box}
     html,body{height:100%}
-    body{margin:0;font-family:Inter,system-ui,Segoe UI,Roboto,'Helvetica Neue',Arial;background:linear-gradient(180deg,var(--bg) 0%, #071026 70%);color:#e6eef6;-webkit-font-smoothing:antialiased}
-
-    /* =====================
-       Layout
-       ===================== */
-    .container{max-width:1200px;margin:0 auto;padding:20px}
-    header{display:flex;align-items:center;justify-content:space-between;padding:12px 0}
+    body{margin:0;font-family:Inter,system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial;color:#e6eef6;background:linear-gradient(180deg,var(--bg) 0%, #071026 80%);-webkit-font-smoothing:antialiased}
+    .wrap{max-width:var(--max-width);margin:0 auto;padding:22px}
+    header{display:flex;align-items:center;justify-content:space-between;gap:16px}
     .brand{display:flex;gap:12px;align-items:center}
-    .logo{width:52px;height:52px;border-radius:12px;background:linear-gradient(135deg,var(--accent),#06b6d4);display:flex;align-items:center;justify-content:center;font-weight:800;color:#022}
-    nav a{color:var(--muted);margin-left:16px;text-decoration:none}
-
-    /* =====================
-       Hero section (clear split)
-       ===================== */
-    .hero{display:grid;grid-template-columns:1fr 380px;gap:20px;align-items:start;margin-top:8px}
-    .card{background:var(--glass);padding:20px;border-radius:12px;box-shadow:0 8px 24px rgba(2,6,23,0.55)}
-    .hero-title{font-size:26px;margin:0 0 8px}
-    .hero-desc{color:var(--muted);line-height:1.45}
-    .cta{display:inline-block;margin-top:12px;padding:10px 16px;border-radius:10px;background:var(--accent);color:#022;font-weight:700;text-decoration:none}
-
-    /* battery visual */
-    .battery-wrap{display:flex;gap:14px;align-items:center;margin-top:12px}
-    .battery{width:220px;height:70px;border-radius:10px;background:#0b1622;padding:8px;border:2px solid rgba(255,255,255,0.06);position:relative}
-    .battery:after{content:'';position:absolute;right:-14px;top:22px;width:12px;height:26px;background:#0b1622;border-radius:2px}
-    .level{height:100%;width:12%;background:linear-gradient(90deg,#ef4444,#f59e0b,#10b981);border-radius:6px;transition:width 900ms cubic-bezier(.2,.9,.3,1)}
-    .specs{margin-top:10px;color:var(--muted);font-size:14px}
-
-    /* =====================
-       Products grid (separated section)
-       ===================== */
-    section.products{margin-top:20px}
-    .products-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
-    .product{padding:12px;border-radius:10px;background:linear-gradient(180deg,rgba(255,255,255,0.02),rgba(255,255,255,0.01))}
-    .p-visual{height:110px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px}
-    .p-title{font-weight:700;margin:8px 0}
+    .logo{width:56px;height:56px;border-radius:12px;background:linear-gradient(135deg,var(--accent),var(--accent-2));display:flex;align-items:center;justify-content:center;font-weight:800;color:#022}
+    h1,h2,h3,h4{margin:0}
+    nav a{color:var(--muted);margin-left:14px;text-decoration:none}
+    nav a:hover{color:#fff}
+    /* Hero */
+    .hero{display:grid;grid-template-columns:1fr 380px;gap:20px;margin-top:12px}
+    .hero-card{background:var(--glass);padding:22px;border-radius:var(--radius);box-shadow:0 10px 30px rgba(2,6,23,0.5)}
+    .hero-title{font-size:28px;background:linear-gradient(90deg,var(--accent-2),var(--accent));-webkit-background-clip:text;color:transparent}
+    .hero-sub{color:var(--muted);margin-top:10px}
+    .cta{display:inline-block;margin-top:16px;background:linear-gradient(90deg,var(--accent-2),var(--accent));padding:10px 16px;border-radius:999px;color:#022;font-weight:700;text-decoration:none}
+    .battery-wrap{display:flex;gap:14px;align-items:center;margin-top:18px}
+    .battery{width:240px;height:86px;border-radius:12px;background:#071826;padding:10px;border:2px solid rgba(255,255,255,0.04);position:relative}
+    .battery:after{content:'';position:absolute;right:-14px;top:26px;width:12px;height:34px;background:#071826;border-radius:2px}
+    .level{height:100%;width:8%;border-radius:8px;background:linear-gradient(90deg,var(--danger),#f59e0b,var(--success));transition:width 800ms}
+    .specs{color:var(--muted);font-size:14px}
+    /* sections */
+    section{margin-top:22px}
+    .section-title{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+    .card{background:var(--card);padding:16px;border-radius:12px;border:1px solid rgba(255,255,255,0.03)}
+    /* products */
+    .products-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+    .product-card{padding:12px;border-radius:12px;background:linear-gradient(180deg,rgba(255,255,255,0.02),rgba(255,255,255,0.01));display:flex;flex-direction:column;gap:10px}
+    .p-visual{height:110px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:20px}
+    .p-title{font-weight:800}
     .p-meta{color:var(--muted);font-size:13px}
-    .buy{margin-top:10px;display:flex;justify-content:space-between;align-items:center}
-    .price{font-weight:800}
-
-    /* =====================
-       Simulator & Game are grouped clearly
-       ===================== */
-    .tools{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px}
-    .sim .form-row{display:flex;gap:8px;margin-top:10px}
-    input,select,button{padding:8px;border-radius:8px;border:1px solid rgba(255,255,255,0.06);background:transparent;color:inherit}
-    .btn{cursor:pointer;border:none}
-    .btn-primary{background:var(--accent);color:#022;font-weight:700;padding:8px 12px;border-radius:8px}
-    .game .progress{height:18px;background:rgba(255,255,255,0.06);border-radius:10px;overflow:hidden}
-    .game .progress > i{display:block;height:100%;width:0%;background:linear-gradient(90deg,#06b6d4,#10b981);transition:width 450ms}
-
-    /* =====================
-       Blog & Footer
-       ===================== */
-    .blog-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:12px}
-    footer{margin-top:28px;padding:18px 0;color:var(--muted);text-align:center}
-
+    .buy-row{display:flex;justify-content:space-between;align-items:center;margin-top:8px}
+    .price{font-weight:800;color:var(--accent-2)}
+    .btn{padding:8px 12px;border-radius:10px;border:none;cursor:pointer}
+    .btn-buy{background:linear-gradient(90deg,var(--accent-2),var(--accent));color:#022;font-weight:800}
+    .btn-cart{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--muted)}
+    .stars{display:inline-flex;gap:4px;align-items:center}
+    .star{color:#ffcf5c}
+    /* simulator */
+    .sim-row{display:flex;gap:8px;align-items:center;margin-top:10px}
+    input,select,textarea{padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:inherit}
+    /* feedback */
+    .feedback-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+    .avatar{width:44px;height:44px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:linear-gradient(90deg,#ffd59e,#ff8fab);color:#022;font-weight:700}
+    .fb-form{display:flex;flex-direction:column;gap:8px}
+    .rating-input{display:flex;gap:6px}
+    .small{font-size:13px;color:var(--muted)}
+    .summary{display:flex;gap:16px;align-items:center}
+    /* contact */
+    .contact-grid{display:grid;grid-template-columns:1fr 320px;gap:16px}
+    .map{height:200px;background:linear-gradient(90deg,#0b1220,#071533);border-radius:8px;display:flex;align-items:center;justify-content:center;color:var(--muted)}
+    footer{margin-top:26px;color:var(--muted);text-align:center;padding-bottom:40px}
     /* responsive */
-    @media (max-width:980px){
-      .hero{grid-template-columns:1fr}
-      .tools{grid-template-columns:1fr}
-      nav a{display:none}
-    }
+    @media (max-width:980px){.hero{grid-template-columns:1fr}.contact-grid{grid-template-columns:1fr}.products-grid{grid-template-columns:1fr}.sim-row{flex-direction:column}.map{height:160px}}
   </style>
 </head>
 <body>
-  <div class="container">
-    <!-- Header -->
+  <div class="wrap">
     <header>
       <div class="brand">
-        <div class="logo">SC</div>
+        <div class="logo">PH</div>
         <div>
-          <h1 style="margin:0">SmartCharge</h1>
-          <div style="font-size:12px;color:var(--muted)">Sạc nhanh — An toàn — Thông minh</div>
+          <h3 style="margin:0">PowerHub</h3>
+          <div class="small">Sạc thông minh — Tương lai trong tay bạn</div>
         </div>
       </div>
       <nav>
+        <a href="#home">Trang chủ</a>
+        <a href="#scanner">Kiểm tra pin</a>
+        <a href="#recommend">Gợi ý</a>
         <a href="#products">Sản phẩm</a>
-        <a href="#simulator">Thử sạc</a>
-        <a href="#game">Mini-game</a>
-        <a href="#blog">Blog</a>
+        <a href="#howto">Cách sạc</a>
+        <a href="#feedback">Phản hồi</a>
+        <a href="#contact">Liên hệ</a>
       </nav>
     </header>
 
-    <!-- Hero (Main) -->
-    <section class="hero">
-      <div class="card">
-        <h2 class="hero-title">Pin yếu? Sạc nhanh an toàn chỉ trong tích tắc.</h2>
-        <p class="hero-desc">SmartCharge kết hợp công nghệ PD &amp; GaN để sạc nhanh, giữ pin bền và an toàn. Chọn đúng sạc cho điện thoại của bạn — chúng tôi đã tối ưu sẵn.</p>
+    <!-- HERO -->
+    <section class="hero" id="home">
+      <div class="hero-card">
+        <h2 class="hero-title">Sạc thông minh — Tương lai trong tay bạn</h2>
+        <p class="hero-sub">PowerHub kết hợp AI, AR và công nghệ PD/GaN để đưa trải nghiệm sạc lên tầm cao mới: nhanh, an toàn và tối ưu cho tuổi thọ pin.</p>
+        <a class="cta" href="#products">Khám phá ngay</a>
 
-        <!-- Battery visual + quick CTA -->
         <div class="battery-wrap">
           <div class="battery" role="img" aria-label="battery">
-            <div class="level" id="batteryLevel" style="width:12%"></div>
+            <div class="level" id="batteryLevel" style="width:6%"></div>
           </div>
           <div>
-            <div style="font-weight:700;font-size:18px" id="batteryLabel">1%</div>
-            <div class="specs">Thời gian ước tính: <span id="estTime">—</span></div>
-            <a class="cta" href="#simulator">Chọn sạc phù hợp</a>
+            <div style="font-weight:800;font-size:18px" id="batteryLabel">6%</div>
+            <div class="specs">Ước tính thời gian (65W): <span id="estTime">—</span></div>
           </div>
         </div>
 
-        <!-- Key features row (clear bullets) -->
-        <ul style="margin-top:14px;color:var(--muted);line-height:1.6">
-          <li>Tốc độ sạc nhanh (PD / GaN)</li>
-          <li>Chất lượng kiểm định, bảo hành 12–18 tháng</li>
-          <li>Đổi cũ lấy mới &amp; chính sách bảo vệ môi trường</li>
-        </ul>
+        <div style="margin-top:14px" class="summary">
+          <div class="card" style="padding:10px"><strong>Tổng mua:</strong><div id="buyerCount">0</div></div>
+          <div class="card" style="padding:10px"><strong>Đánh giá:</strong><div id="reviewCount">0</div></div>
+        </div>
+
       </div>
 
-      <!-- Right column: Simulator (kept isolated) -->
-      <aside class="card" style="min-height:260px">
+      <!-- RIGHT: Simulator / Quick tool -->
+      <aside class="card">
         <h3 style="margin:0">Công cụ chọn sạc</h3>
-        <div class="sim" id="simulator">
-          <label>Model điện thoại</label>
-          <select id="phoneModel">
+        <p class="small">Chọn model và nhập % pin hiện tại → chúng tôi trả về ước tính thời gian cho các loại sạc.</p>
+        <div style="margin-top:10px">
+          <label class="small">Model</label>
+          <select id="modelSel" style="width:100%;margin-top:6px">
             <option value="iphone13">iPhone 13</option>
             <option value="iphone12">iPhone 12</option>
             <option value="s22">Samsung S22</option>
             <option value="xiaomi12">Xiaomi 12</option>
             <option value="other">Khác</option>
           </select>
-
-          <div class="form-row">
-            <input type="number" id="currentPct" min="1" max="99" placeholder="Phần trăm hiện tại (1-99)" />
-            <button class="btn-primary btn" id="simulateBtn">Tính thời gian</button>
+          <div class="sim-row">
+            <input id="pctInput" type="number" min="1" max="99" placeholder="Phần trăm hiện tại (1-99)" />
+            <button class="btn btn-buy" id="simBtn">Tính</button>
           </div>
-
-          <p style="margin-top:10px;color:var(--muted)"><strong>Kết quả:</strong> <span id="simResult">Hãy nhập thông tin và nhấn 'Tính thời gian'</span></p>
+          <p style="margin-top:10px" class="small"><strong>Kết quả:</strong> <span id="simOutput">—</span></p>
         </div>
       </aside>
+
     </section>
 
-    <!-- Products section (separate container) -->
-    <section id="products" class="products container" style="padding:0">
-      <h3 style="margin:6px 0 12px 0">Sản phẩm nổi bật</h3>
-      <div class="products-grid">
-        <div class="product card">
-          <div class="p-visual" style="background:linear-gradient(135deg,#06283d,#0ea5e9);">GaN 65W</div>
-          <div class="p-title">SmartCharge GaN 65W</div>
-          <div class="p-meta">PD 3.0 • Hỗ trợ 2 cổng • Bảo hành 18 tháng</div>
-          <div class="p-meta">Thời gian 0→50% (iPhone 13): ~20 phút</div>
-          <div class="buy"><div class="price">₫699.000</div><button class="btn" onclick="addToCart('SmartCharge GaN 65W')">Thêm</button></div>
-        </div>
-
-        <div class="product card">
-          <div class="p-visual" style="background:linear-gradient(135deg,#0f1724,#06b6d4);">20W PD</div>
-          <div class="p-title">SmartCharge PD 20W</div>
-          <div class="p-meta">PD • 1 cổng • Bảo hành 12 tháng</div>
-          <div class="p-meta">Thời gian 0→50% (iPhone 13): ~30 phút</div>
-          <div class="buy"><div class="price">₫199.000</div><button class="btn" onclick="addToCart('SmartCharge PD 20W')">Thêm</button></div>
-        </div>
-
-        <div class="product card">
-          <div class="p-visual" style="background:linear-gradient(135deg,#022,#10b981);">Cáp PD</div>
-          <div class="p-title">Cáp Type-C to Lightning 1.5m</div>
-          <div class="p-meta">Hỗ trợ sạc nhanh PD • Dây bện chống gãy</div>
-          <div class="p-meta">Tương thích: iPhone &amp; Android (Type-C)</div>
-          <div class="buy"><div class="price">₫129.000</div><button class="btn" onclick="addToCart('Cáp PD 1.5m')">Thêm</button></div>
-        </div>
+    <!-- Scanner section (detailed) -->
+    <section id="scanner">
+      <div class="section-title">
+        <h3>Kiểm tra tình trạng pin</h3>
+        <a href="#recommend" class="small">Gợi ý sạc phù hợp →</a>
       </div>
-    </section>
-
-    <!-- Tools row: Simulator (redundant link) + Mini-game grouped clearly -->
-    <div class="tools">
       <div class="card">
-        <h4 style="margin:0">Thử sạc nâng cao</h4>
-        <p style="color:var(--muted);margin-top:8px">Nhập phần trăm hiện tại và xem ước tính thời gian với các loại sạc phổ biến.</p>
-        <!-- (Reuses the same simulator controls for easier access on small screens) -->
-        <div style="margin-top:8px">
-          <label>Model điện thoại</label>
-          <select id="phoneModel2" aria-hidden="true" style="width:100%;margin-top:6px">
-            <option value="iphone13">iPhone 13</option>
-            <option value="iphone12">iPhone 12</option>
-            <option value="s22">Samsung S22</option>
-            <option value="xiaomi12">Xiaomi 12</option>
-            <option value="other">Khác</option>
-          </select>
-          <div class="form-row">
-            <input type="number" id="currentPct2" min="1" max="99" placeholder="Phần trăm hiện tại (1-99)" />
-            <button class="btn-primary btn" id="simulateBtn2">Tính thời gian</button>
+        <p class="small">Mô phỏng kiểm tra pin. Thực tế: cần ứng dụng để đọc dữ liệu hệ thống (battery health API).</p>
+        <div style="display:flex;gap:12px;align-items:center;margin-top:12px;flex-wrap:wrap">
+          <div style="min-width:240px" class="card">
+            <div style="display:flex;gap:12px;align-items:center">
+              <div class="battery" style="width:120px;height:56px"><div class="level" id="scanLevel" style="width:20%"></div></div>
+              <div>
+                <div class="small">Tình trạng</div>
+                <div id="scanStatus">Chưa quét</div>
+              </div>
+            </div>
+            <div style="margin-top:10px"><button class="btn btn-buy" onclick="runScan()">Quét ngay</button></div>
           </div>
-          <p style="margin-top:8px;color:var(--muted)"><strong>Kết quả:</strong> <span id="simResult2">—</span></p>
+
+          <div style="flex:1" class="card">
+            <h4 style="margin:0">Gợi ý ngắn</h4>
+            <p class="small" style="margin-top:8px">Nếu pin <strong>≥90%</strong> → tốt; 75–89% → ổn; &lt;75% → cân nhắc thay hoặc kiểm tra kỹ.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Recommend: phone categories and suggestions -->
+    <section id="recommend">
+      <div class="section-title"><h3>Gợi ý thông minh</h3><div class="small">Chọn loại điện thoại để xem gợi ý sạc</div></div>
+      <div class="card">
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn" onclick="showSuggest('iphone')">iPhone</button>
+          <button class="btn" onclick="showSuggest('samsung')">Samsung</button>
+          <button class="btn" onclick="showSuggest('xiaomi')">Xiaomi</button>
+          <button class="btn" onclick="showSuggest('oppo')">Oppo</button>
+        </div>
+        <div id="suggestList" style="margin-top:12px"></div>
+      </div>
+    </section>
+
+    <!-- Products: AI + Consumer -->
+    <section id="products">
+      <div class="section-title"><h3>Sản phẩm</h3><div class="small">Chia làm 2: AI Tech & Dân dụng</div></div>
+
+      <div style="display:grid;grid-template-columns:1fr;gap:12px">
+        <div class="card">
+          <h4 style="margin:0">Công nghệ AI</h4>
+          <p class="small">Sản phẩm sử dụng AI để tối ưu dòng sạc, học thói quen sử dụng và kéo dài tuổi thọ pin.</p>
+          <div class="products-grid" id="aiGrid"></div>
+        </div>
+
+        <div class="card">
+          <h4 style="margin:0">Sạc dân dụng</h4>
+          <p class="small">Bao gồm Sạc nhanh và Sạc bình thường — chọn theo nhu cầu.</p>
+          <div style="margin-top:10px">
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <button class="btn" onclick="filterConsumer('fast')">Sạc nhanh</button>
+              <button class="btn" onclick="filterConsumer('normal')">Sạc bình thường</button>
+              <button class="btn" onclick="filterConsumer('all')">Tất cả</button>
+            </div>
+          </div>
+          <div class="products-grid" id="consumerGrid" style="margin-top:12px"></div>
         </div>
       </div>
 
-      <div class="card game" id="game">
-        <h4 style="margin:0">Mini-game: Đua Pin (Nhận voucher)</h4>
-        <p style="color:var(--muted);margin-top:8px">Nhấn nút để "sạc". Mỗi lần nhấn, % sẽ tăng ngẫu nhiên. Đạt 100% để nhận mã giảm giá.</p>
-        <div class="progress" style="margin-bottom:12px"><i id="gameProgress"></i></div>
-        <div style="display:flex;gap:8px">
-          <button class="btn-primary btn" id="gameBtn">Sạc!</button>
-          <button class="btn" id="resetGame">Đặt lại</button>
-        </div>
-        <p id="gameMsg" style="margin-top:10px;color:var(--muted)"></p>
-      </div>
-    </div>
+    </section>
 
-    <!-- Blog -->
-    <section id="blog" style="margin-top:20px">
-      <h3>Blog &amp; Tips</h3>
-      <div class="blog-grid">
-        <article class="card">
-          <h4 style="margin:0">5 mẹo sạc đúng cách để tăng tuổi thọ pin</h4>
-          <p style="color:var(--muted);font-size:14px">Đừng để pin xuống 0% thường xuyên, tránh sạc liên tục qua đêm, dùng sạc chính hãng hoặc PD/GaN khi cần sạc nhanh...</p>
-        </article>
-        <article class="card">
-          <h4 style="margin:0">GaN là gì và vì sao nhanh hơn?</h4>
-          <p style="color:var(--muted);font-size:14px">GaN (Gallium Nitride) giúp chuyển đổi điện năng hiệu quả hơn, nhỏ gọn và tỏa ít nhiệt...</p>
-        </article>
+    <!-- How-to -->
+    <section id="howto">
+      <div class="section-title"><h3>Cách sạc nhanh đúng cách</h3><div class="small">Mẹo, khuyến cáo và quy tắc an toàn</div></div>
+      <div class="card">
+        <ol class="small">
+          <li>Dùng sạc & cáp chính hãng hoặc chất lượng đã kiểm định.</li>
+          <li>Không vừa sạc vừa dùng ứng dụng nặng để hạn chế nhiệt.</li>
+          <li>Tránh để pin xuống 0% thường xuyên — giữ 20–80% cho tuổi thọ tốt hơn.</li>
+          <li>Ngưng sạc khi thiết bị quá nóng (&gt;45°C).</li>
+          <li>Cập nhật firmware/OS để tối ưu quản lý pin.</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Feedback -->
+    <section id="feedback">
+      <div class="section-title"><h3>Feedback của khách hàng</h3><div class="small">Đánh giá & bình luận từ người dùng</div></div>
+      <div class="card">
+        <div class="feedback-list" id="fbList">
+          <!-- existing entries populated by JS -->
+        </div>
+
+        <div style="margin-top:12px" class="card">
+          <h4 style="margin:0">Gửi đánh giá</h4>
+          <form class="fb-form" onsubmit="submitFeedback(event)">
+            <input id="fbName2" placeholder="Tên của bạn" required />
+            <textarea id="fbMsg2" rows="3" placeholder="Ý kiến của bạn" required></textarea>
+            <div>
+              <label class="small">Đánh giá (sao):</label>
+              <div class="rating-input" id="ratingInput">
+                <button type="button" class="btn" onclick="setRating(1)">★</button>
+                <button type="button" class="btn" onclick="setRating(2)">★</button>
+                <button type="button" class="btn" onclick="setRating(3)">★</button>
+                <button type="button" class="btn" onclick="setRating(4)">★</button>
+                <button type="button" class="btn" onclick="setRating(5)">★</button>
+              </div>
+            </div>
+            <div style="display:flex;gap:8px;margin-top:8px">
+              <button class="btn btn-buy" type="submit">Gửi</button>
+              <button class="btn" type="button" onclick="resetRating()">Xóa</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact">
+      <div class="section-title"><h3>Liên hệ</h3><div class="small">Thông tin người bán và hỗ trợ</div></div>
+      <div class="card contact-grid">
+        <div>
+          <h4 style="margin:0">Công ty PowerHub Việt Nam</h4>
+          <p class="small" style="margin-top:6px">Địa chỉ: 123 Đường ABC, Quận 1, TP.HCM</p>
+          <p class="small">Email: contact@powerhub.vn | Hotline: 0909 123 456</p>
+          <p class="small">Giờ làm việc: 8:00 – 18:00 (T2–T7)</p>
+          <form onsubmit="submitContact(event)" style="margin-top:8px;display:flex;flex-direction:column;gap:8px">
+            <input id="ctName" placeholder="Tên" required />
+            <input id="ctEmail" type="email" placeholder="Email" required />
+            <textarea id="ctMsg" rows="3" placeholder="Tin nhắn" required></textarea>
+            <button class="btn btn-buy" type="submit">Gửi liên hệ</button>
+          </form>
+        </div>
+        <div>
+          <div class="map">Bản đồ (thêm iframe Google Maps tại đây)</div>
+        </div>
       </div>
     </section>
 
     <footer>
-      <div>© SmartCharge 2025 — Thiết kế mẫu. Liên hệ: support@smartcharge.example</div>
+      <div>© <span id="year">2025</span> PowerHub — Mọi quyền được bảo lưu.</div>
     </footer>
+
   </div>
 
   <script>
-    // ======== Model speed config (shared) ========
-    const modelSpeeds = {iphone13:0.4, iphone12:0.45, s22:0.35, xiaomi12:0.33, other:0.6};
-    function formatMinutes(min){ if(min < 60) return Math.round(min) + ' phút'; const h=Math.floor(min/60); const m=Math.round(min%60); return h + 'h ' + (m>0? m + 'p':''); }
+    // --- Data sets ---
+    const suggestMap = {
+      iphone: [
+        {name:'PowerMax AI Charger',desc:'Tương thích Lightning & MagSafe — tự tối ưu hóa dòng'},
+        {name:'UltraFast 65W GaN',desc:'GaN 65W — sạc nhanh an toàn cho iPhone & MacBook nhỏ'}
+      ],
+      samsung:[{name:'SuperCharge Pro',desc:'Hỗ trợ Samsung Super Fast Charge'},{name:'Wireless Turbo',desc:'Sạc không dây 30W'}],
+      xiaomi:[{name:'Mi Turbo 120W',desc:'Tương thích Mi Turbo Charge'},{name:'PD 65W',desc:'PD 65W - đa thiết bị'}],
+      oppo:[{name:'VOOC Fast',desc:'Hỗ trợ SuperVOOC'}]
+    };
 
-    // Primary simulator (hero)
-    function runSim(modelInputId, pctInputId, resultId){
-      const model = document.getElementById(modelInputId).value;
-      const pct = parseInt(document.getElementById(pctInputId).value,10);
-      if(!pct || pct<1 || pct>99){ document.getElementById(resultId).innerText = 'Vui lòng nhập phần trăm hợp lệ (1–99).'; return; }
-      const speed = modelSpeeds[model] || modelSpeeds.other;
-      const remain = 100 - pct;
-      const time20 = remain * speed * 1.2;
-      const time65 = remain * speed * 0.6;
-      document.getElementById(resultId).innerText = `Từ ${pct}% → 100%: Khoảng ${formatMinutes(time65)} (GaN/65W) — ${formatMinutes(time20)} (20W).`;
-      // update hero battery only for the main visual
-      if(resultId === 'simResult'){
-        document.getElementById('batteryLevel').style.width = pct + '%';
-        document.getElementById('batteryLabel').innerText = pct + '%';
-        document.getElementById('estTime').innerText = formatMinutes(time65);
-      }
+    // --- Products ---
+    let buyerCount = 0;
+    let reviewCount = 0;
+
+    const aiProducts = [
+      {id:'ai1',name:'PowerMax AI Charger',img:'⚡',desc:'AI tự động tối ưu dòng sạc, bảo vệ pin',price:2500000,rating:4.6,sales:12},
+      {id:'ai2',name:'SmartDock AI Hub',img:'🤖',desc:'Dock quản lý năng lượng cho nhiều thiết bị',price:3500000,rating:4.4,sales:8}
+    ];
+    const consumerProducts = [
+      {id:'c1',name:'SmartCharge GaN 65W',img:'🔌',desc:'GaN 65W - 2 cổng',price:699000,rating:4.5,sales:28,type:'fast'},
+      {id:'c2',name:'SmartCharge PD 20W',img:'🔋',desc:'PD 20W - chuẩn hàng ngày',price:199000,rating:4.2,sales:44,type:'normal'},
+      {id:'c3',name:'Cáp PD 1.5m',img:'🧵',desc:'Cáp bện chống gãy, hỗ trợ PD',price:129000,rating:4.1,sales:19,type:'normal'}
+    ];
+
+    function currency(v){return v.toLocaleString('vi-VN') + '₫'}
+
+    function renderProducts(){
+      const aiGrid = document.getElementById('aiGrid');
+      aiGrid.innerHTML = aiProducts.map(p=>`<div class='product-card'><div class='p-visual' style='background:linear-gradient(135deg,#06283d,#0ea5e9)'>${p.img}</div><div class='p-title'>${p.name}</div><div class='p-meta'>${p.desc}</div><div class='p-meta'>${formatTime(p.name)}</div><div class='buy-row'><div><div class='price'>${currency(p.price)}</div><div class='small'>${p.sales} đã mua • <span class='stars'>${starHtml(p.rating)}</span></div></div><div><button class='btn btn-buy' onclick="buy('${p.id}')">Mua ngay</button><button class='btn btn-cart' onclick="addCart('${p.id}')">Thêm giỏ</button></div></div></div>`).join('');
+
+      const consGrid = document.getElementById('consumerGrid');
+      consGrid.innerHTML = consumerProducts.map(p=>`<div class='product-card'><div class='p-visual' style='background:linear-gradient(135deg,#022,#10b981)'>${p.img}</div><div class='p-title'>${p.name}</div><div class='p-meta'>${p.desc}</div><div class='p-meta'>${formatTime(p.name)}</div><div class='buy-row'><div><div class='price'>${currency(p.price)}</div><div class='small'>${p.sales} đã mua • <span class='stars'>${starHtml(p.rating)}</span></div></div><div><button class='btn btn-buy' onclick="buy('${p.id}')">Mua ngay</button><button class='btn btn-cart' onclick="addCart('${p.id}')">Thêm giỏ</button></div></div></div>`).join('');
+
+      updateSummary();
     }
 
-    document.getElementById('simulateBtn').addEventListener('click',()=>runSim('phoneModel','currentPct','simResult'));
-    document.getElementById('simulateBtn2').addEventListener('click',()=>runSim('phoneModel2','currentPct2','simResult2'));
+    function starHtml(rate){
+      const full = Math.round(rate);
+      let s=''; for(let i=0;i<full;i++) s += '<span class="star">★</span>';
+      return s + ` <span class='small'>(${rate.toFixed(1)})</span>`;
+    }
 
-    // ======== mini-game ========
-    let gamePct = 0; const progressEl = document.getElementById('gameProgress'); const msgEl = document.getElementById('gameMsg');
-    document.getElementById('gameBtn').addEventListener('click',()=>{
-      if(gamePct >= 100) return;
-      const inc = Math.floor(Math.random()*18) + 6; // 6% - 23%
-      gamePct = Math.min(100, gamePct + inc);
-      progressEl.style.width = gamePct + '%';
-      if(gamePct >= 100){ msgEl.innerText = 'Chúc mừng! Bạn đạt 100% — mã giảm giá: SC10OFF'; }
-      else { msgEl.innerText = 'Sạc...' + gamePct + '%'; }
+    // quick mapping for showing sample charge time text
+    function formatTime(name){
+      if(name.toLowerCase().includes('65')) return '0→50% ~ 15–25 phút (tùy model)';
+      if(name.toLowerCase().includes('20w')) return '0→50% ~ 30–40 phút';
+      if(name.toLowerCase().includes('120')) return '0→50% ~ 10–15 phút';
+      return 'Tối ưu hóa bởi AI — thời gian thay đổi theo model';
+    }
+
+    function addCart(id){showToast('Đã thêm vào giỏ: '+id)}
+    function buy(id){buyerCount++; const prod = findProduct(id); if(prod) prod.sales++; reviewCount = Math.max(reviewCount,0); updateSummary(); showToast('Cảm ơn! Đã mua: '+(prod?prod.name:id))}
+    function findProduct(id){return aiProducts.concat(consumerProducts).find(p=>p.id===id)}
+
+    function updateSummary(){document.getElementById('buyerCount').innerText = buyerCount; document.getElementById('reviewCount').innerText = reviewCount}
+
+    // --- Simulator logic ---
+    const modelSpeeds = {iphone13:0.35,iphone12:0.4,s22:0.33,xiaomi12:0.3,other:0.6};
+    function formatMinutes(min){if(min<60)return Math.round(min)+' phút'; const h = Math.floor(min/60); const m = Math.round(min%60); return h+'h '+(m>0?m+'p':'');}
+    document.getElementById('simBtn').addEventListener('click',()=>{
+      const model = document.getElementById('modelSel').value; const pct = parseInt(document.getElementById('pctInput').value,10);
+      if(!pct || pct<1 || pct>99){document.getElementById('simOutput').innerText='Nhập phần trăm hợp lệ (1–99)';return}
+      const speed = modelSpeeds[model] || modelSpeeds.other; const remain = 100 - pct;
+      const time65 = remain * speed * 0.6; const time20 = remain * speed * 1.2;
+      document.getElementById('simOutput').innerText = `Từ ${pct}% → 100%: ~ ${formatMinutes(time65)} (GaN/65W) • ${formatMinutes(time20)} (20W)`;
+      document.getElementById('batteryLevel').style.width = pct + '%'; document.getElementById('batteryLabel').innerText = pct + '%'; document.getElementById('estTime').innerText = formatMinutes(time65);
     });
-    document.getElementById('resetGame').addEventListener('click',()=>{gamePct=0;progressEl.style.width='0%';msgEl.innerText='';});
 
-    // ======== cart placeholder ========
-    function addToCart(name){ alert(name + ' đã được thêm vào giỏ (demo).'); }
+    // --- Suggest ---
+    function showSuggest(key){ const list = suggestMap[key] || []; const wrap = document.getElementById('suggestList'); if(!list.length){wrap.innerHTML='<div class="small">Chưa có gợi ý</div>';return} wrap.innerHTML = list.map(it=>`<div class='card' style='margin-bottom:8px'><div style='display:flex;justify-content:space-between;align-items:center'><div><strong>${it.name}</strong><div class='small'>${it.desc}</div></div><div><button class='btn btn-buy' onclick="showProductDetail('${it.name.replace(/\s/g,'')}')">Xem</button></div></div></div>`).join(''); }
+    function showProductDetail(name){alert('Chi tiết sản phẩm: '+name+' (demo)')}
 
-    // ======== Hero subtle animation ========
-    (function demoAnim(){ let v = 12; setInterval(()=>{ v += Math.random()*1.8; if(v>22) v = 12 + Math.random()*6; const w = Math.round(v); document.getElementById('batteryLevel').style.width = w + '%'; document.getElementById('batteryLabel').innerText = w + '%'; },2200) })();
+    // --- Scan ---
+    function runScan(){document.getElementById('scanStatus').innerText='Đang quét...'; document.getElementById('scanLevel').style.width='0%'; setTimeout(()=>{const v = Math.floor(Math.random()*36)+60; document.getElementById('scanLevel').style.width = v+'%'; const status = v>=90?'Pin tuyệt vời 🟢': v>=75?'Pin tốt 🟡':'Cần kiểm tra 🔴'; document.getElementById('scanStatus').innerText = `${v}% — ${status}`; },900)}
+
+    // --- Feedback handling ---
+    let currentRating = 0; function setRating(n){currentRating = n; showToast('Chọn '+n+' sao')} function resetRating(){currentRating = 0; showToast('Đã xóa đánh giá')}
+    function submitFeedback(e){e.preventDefault(); const name = document.getElementById('fbName2').value; const msg = document.getElementById('fbMsg2').value; const html = `<div class="card"><div style="display:flex;gap:10px;align-items:center"><div class="avatar">${name.charAt(0).toUpperCase()}</div><div><strong>${name}</strong><div class="small">${currentRating?('★'.repeat(currentRating)):'Không đánh giá'}</div></div></div><p style="margin-top:8px">${msg}</p></div>`; document.getElementById('fbList').insertAdjacentHTML('afterbegin',html); reviewCount++; updateSummary(); e.target.reset(); currentRating=0; showToast('Cảm ơn phản hồi của bạn!') }
+
+    // --- Contact ---
+    function submitContact(e){e.preventDefault(); const n=document.getElementById('ctName').value; showToast('Cảm ơn '+n+', chúng tôi sẽ liên hệ sớm'); e.target.reset(); }
+
+    // --- small utilities ---
+    function showToast(txt){ const d = document.createElement('div'); d.innerText = txt; d.style.cssText = 'position:fixed;right:18px;top:90px;background:linear-gradient(90deg,var(--accent-2),var(--accent));color:#022;padding:10px 14px;border-radius:10px;z-index:9999;'; document.body.appendChild(d); setTimeout(()=>{d.style.opacity='0'; d.addEventListener('transitionend',()=>d.remove())},1600) }
+
+    // --- filter consumer products ---
+    function filterConsumer(mode){ let arr = consumerProducts.slice(); if(mode==='fast') arr = arr.filter(p=>p.type==='fast'); if(mode==='normal') arr = arr.filter(p=>p.type==='normal'); const consGrid = document.getElementById('consumerGrid'); consGrid.innerHTML = arr.map(p=>`<div class='product-card'><div class='p-visual'>${p.img}</div><div class='p-title'>${p.name}</div><div class='p-meta'>${p.desc}</div><div class='p-meta'>${formatTime(p.name)}</div><div class='buy-row'><div><div class='price'>${currency(p.price)}</div><div class='small'>${p.sales} đã mua • <span class='stars'>${starHtml(p.rating)}</span></div></div><div><button class='btn btn-buy' onclick="buy('${p.id}')">Mua ngay</button><button class='btn btn-cart' onclick="addCart('${p.id}')">Thêm giỏ</button></div></div></div>`).join(''); }
+
+    // --- init ---
+    function currency(v){return v.toLocaleString('vi-VN')+'₫'}
+    function init(){ renderProducts(); // populate some initial feedback
+      document.getElementById('fbList').innerHTML = `<div class="card"><div style="display:flex;gap:10px;align-items:center"><div class="avatar">N</div><div><strong>Nguyễn A.</strong><div class="small">★★★★</div></div></div><p style="margin-top:8px">PowerMax nhanh, máy mát hơn — rất ưng!</p></div><div class="card"><div style="display:flex;gap:10px;align-items:center"><div class="avatar">T</div><div><strong>Trần B.</strong><div class="small">★★★</div></div></div><p style="margin-top:8px">Dịch vụ kiểm tra pin hữu ích.</p></div>`; reviewCount = 2; updateSummary(); }
+
+    init();
+
   </script>
 </body>
 </html>
